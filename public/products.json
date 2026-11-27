@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "title": "★ StatTrak™ Кукри | Кровавая паутина (FT, 0.187)",
+    "price": 4383,
+    "category": "Скіни",
+    "image": "./images/kukri.jpg"
+  },
+  {
+    "id": 2,
+    "title": "AWP | Красная линия 'Magic Stick' (4x mousesports Cologne 2016)",
+    "price": 1610,
+    "category": "Скіни",
+    "image": "./images/awp-redline.jpg"
+  },
+  {
+    "id": 3,
+    "title": "M4A1-S | Ночной кошмар (FT, 0.270)",
+    "price": 381,
+    "category": "Скіни",
+    "image": "./images/m4-nightmare.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Desert Eagle | Механо-пушка (FT + Heroic Holo Stockholm 2021)",
+    "price": 238,
+    "category": "Скіни",
+    "image": "./images/deagle.jpg"
+  },
+  {
+    "id": 5,
+    "title": "AK-47 | Сланец (FT + 4x Stickers & Брелок Мини-калаш)",
+    "price": 196,
+    "category": "Скіни",
+    "image": "./images/ak-slate.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Миша Ajazz AJ159 Apex",
+    "price": 2400,
+    "category": "Девайси",
+    "image": "./images/ajazz-mouse.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Клавіатура Ajazz AK680 Max Magnetic",
+    "price": 2900,
+    "category": "Девайси",
+    "image": "./images/ajazz-kb.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Навушники Logitech G435 Lightspeed",
+    "price": 2800,
+    "category": "Девайси",
+    "image": "./images/g435.jpg"
+  },
+  
+  {
+    "id": 9,
+    "title": "Розбір демки Faceit від M0r1an",
+    "price": 450,
+    "category": "Коучинг",
+    "image": "https://placehold.co/600x400/0f172a/22c55e?text=Faceit+Demo+Review"
+  },
+  {
+    "id": 10,
+    "title": "Індивідуальне тренування аіму та стрейфів",
+    "price": 600,
+    "category": "Коучинг",
+    "image": "https://placehold.co/600x400/0f172a/22c55e?text=Aim+%26+Movement+Coach"
+  },
+  {
+    "id": 11,
+    "title": "Налаштування конфігу CS2, прицілу та оптимізація FPS",
+    "price": 300,
+    "category": "Коучинг",
+    "image": "https://placehold.co/600x400/0f172a/22c55e?text=CS2+Pro+Config+%26+FPS"
+  }
+]
