@@ -2,8 +2,6 @@
 
 Реактивний веб-додаток магазину скінів Counter-Strike 2, ігрової периферії та послуг коучингу, розроблений у межах **Лабораторної роботи №2** на **Vue 3** (Composition API) та **Vite**.
 
-🔗 **Робоча версія сайту (GitHub Pages):** [https://kyrnismaksym.github.io/cs2-store/](https://kyrnismaksym.github.io/cs2-store/)
-
 ![Скріншот M0r1an.STORE](./screenshot.jpg)
 
 ## Стек технологій
