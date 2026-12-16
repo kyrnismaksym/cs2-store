@@ -5,6 +5,7 @@ import CartItem from './components/CartItem.vue'
 
 const products = ref([])
 const isLoading = ref(true)
+const catalogError = ref('')
 
 const selectedCategory = ref('Всі')
 const searchQuery = ref('')
@@ -24,10 +25,21 @@ const orderSuccess = ref(false)
 
 onMounted(async () => {
   try {
-    const response = await fetch('./products.json')
-    products.value = await response.json()
+    const apiUrl = import.meta.env.VITE_API_URL || '/api/products.php'
+    const response = await fetch(apiUrl)
+    if (!response.ok) {
+      throw new Error(`Catalog API returned HTTP ${response.status}`)
+    }
+
+    const catalog = await response.json()
+    if (!Array.isArray(catalog)) {
+      throw new Error('Catalog API response must be an array')
+    }
+
+    products.value = catalog
   } catch (error) {
     console.error('Помилка завантаження каталогу:', error)
+    catalogError.value = 'Не вдалося завантажити каталог. Перевірте, чи запущено PHP API.'
   } finally {
     isLoading.value = false
   }
@@ -191,6 +203,10 @@ function submitOrder() {
     <div class="shop-layout">
       <section>
         <div v-if="isLoading" class="empty-state">Завантаження каталогу...</div>
+
+        <div v-else-if="catalogError" class="empty-state" role="alert">
+          {{ catalogError }}
+        </div>
 
         <div v-else-if="filteredProducts.length === 0" class="empty-state">
           <p style="margin-bottom: 12px;">Нічого не знайдено за вашим запитом.</p>
