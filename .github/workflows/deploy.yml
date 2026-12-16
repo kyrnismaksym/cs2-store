@@ -17,11 +17,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite
+          coverage: none
+      - name: Generate published catalog from the PHP API
+        run: |
+          php backend/backend/seed.php
+          mkdir -p public/api
+          php -S 127.0.0.1:8000 -t backend/backend > /tmp/catalog-api.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..10}; do
+            if curl --fail --silent --show-error http://127.0.0.1:8000/api/products.php --output public/api/products.json; then
+              break
+            fi
+            sleep 1
+          done
+          if [ ! -s public/api/products.json ]; then
+            cat /tmp/catalog-api.log
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
+          node-version: 22.18
+      - run: npm ci
+      - name: Build site
+        run: npm run build
+        env:
+          VITE_API_URL: /cs2-store/api/products.json
       - uses: actions/configure-pages@v4
         with:
           enablement: true
